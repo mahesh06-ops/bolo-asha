@@ -1,0 +1,12 @@
+.env
+node_modules/
+data/
+.smoke-*/
+tmp-*.png
+tmp-*.xlsx
+pitch-review.png
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+Thumbs.db

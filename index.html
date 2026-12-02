@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#176b5b">
+  <title>Bolo Asha · Antenatal Visit Notes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Bolo Asha home"><span class="brand-mark">b</span><span><strong>Bolo Asha</strong><small>ANTENATAL VISIT NOTES</small></span></a>
+    <nav aria-label="Main navigation"><button class="nav-link active" data-tab="visit">New visit</button><button class="nav-link" data-tab="patients">Patients <span id="patient-count">0</span></button><button class="nav-link" data-tab="history">Visit history</button></nav>
+    <a class="export-link" href="/api/export.xlsx" download="asha-antenatal-register.xlsx">↓ <span>Excel</span></a>
+  </header>
+  <main>
+    <section class="welcome" id="home"><div><p class="eyebrow">COMMUNITY HEALTH · ANTENATAL</p><h1>Listen first. <em>Record simply.</em></h1><p>Capture a home visit in the mother’s language, review the English notes, and keep a local register.</p></div><div class="local-badge"><span></span> Saved on this device</div></section>
+    <div class="notice" id="service-notice"><strong>Translation status</strong><span id="service-copy">Checking service…</span></div>
+    <section class="tab-panel" id="visit-panel">
+      <div class="card setup-card"><div class="section-title"><span class="step">1</span><div><h2>Who are you visiting?</h2><p>Choose a returning patient or begin with the language she speaks.</p></div></div>
+        <div class="setup-grid"><label class="field"><span>Returning patient</span><select id="patient-select"><option value="">New patient conversation</option></select></label><label class="field"><span>Language spoken</span><select id="language"><option value="kn-IN">ಕನ್ನಡ · Kannada</option><option value="hi-IN">हिन्दी · Hindi</option><option value="te-IN">తెలుగు · Telugu</option><option value="ta-IN">தமிழ் · Tamil</option><option value="ml-IN">മലയാളം · Malayalam</option><option value="mr-IN">मराठी · Marathi</option><option value="bn-IN">বাংলা · Bengali</option><option value="en-IN">English</option></select></label><button class="text-button" id="new-patient">＋ New patient</button></div>
+        <div class="identity-grid"><label class="field"><span>Name <small>optional</small></span><input id="name" placeholder="Add if shared"></label><label class="field"><span>Age <small>optional</small></span><input id="age" type="number" min="10" max="60" placeholder="Years"></label><label class="field"><span>Village / locality</span><input id="village" placeholder="Optional"></label><label class="field"><span>ASHA worker ID</span><input id="worker" placeholder="Optional"></label></div>
+      </div>
+      <div class="card conversation-card"><div class="section-title"><span class="step">2</span><div><h2>Start the conversation</h2><p>Ask naturally. The transcript is saved locally as you work.</p></div><button class="sample-button" id="sample">Load sample</button></div>
+        <div class="mic-row"><button id="mic" class="mic-button" aria-label="Start microphone"><span>●</span></button><div><strong id="mic-label">Tap to speak</strong><small id="mic-help">Microphone support depends on your browser and language.</small></div><span class="recording-status" id="recording-status">READY</span></div>
+        <label class="field transcript-field"><span>What she said <small id="speech-language">Kannada</small></span><textarea id="transcript" rows="4" placeholder="Tap the microphone or type the patient's words…"></textarea></label>
+        <div class="consent-row"><input id="consent" type="checkbox"><label for="consent"><strong>Patient agrees to translation</strong><span>If checked, the transcript is sent to the configured AI service for English translation and note extraction. Leave unchecked for local, manual recording.</span></label></div>
+        <div class="live-mode-row"><label><input id="live-mode" type="checkbox"><span><strong>Translate live while speaking</strong><small>Updates after short pauses. Requires a configured key and the consent above.</small></span></label><span class="live-mode-badge">OPTIONAL</span></div>
+        <button class="secondary-button" id="translate">Translate and prepare notes <span>→</span></button>
+        <div class="translation-box"><div class="translation-heading"><strong>English notes</strong><span id="translation-state">Not processed</span></div><textarea id="english" rows="3" placeholder="Translation or manually entered English notes appear here…"></textarea><p id="summary"></p></div>
+      </div>
+      <div class="card details-card"><div class="section-title"><span class="step">3</span><div><h2>Review the antenatal visit</h2><p>Only record what was reported, seen on the MCP card, measured, or agreed.</p></div></div>
+        <div class="fields-grid">
+          <label class="field"><span>Visit date and time</span><input id="visit-date" type="datetime-local"></label>
+          <label class="field"><span>Pregnancy duration</span><div class="inline-input"><input id="duration" type="number" min="1" max="45" placeholder="If known"><select id="duration-unit"><option>weeks</option><option>months</option></select></div></label>
+          <label class="field"><span>Last menstrual period</span><input id="lmp" type="date"></label>
+          <label class="field"><span>Expected delivery date</span><input id="edd" type="date"></label>
+          <label class="field"><span>ANC visits reported</span><input id="anc-count" type="number" min="0" placeholder="If known"></label>
+          <label class="field"><span>MCP card seen?</span><select id="mcp"><option>Not asked</option><option>Yes</option><option>No</option></select></label>
+          <label class="field"><span>IFA tablets reported</span><select id="ifa"><option>Not discussed</option><option>Taking</option><option>Not taking</option><option>Received</option><option>Not sure</option></select></label>
+          <label class="field"><span>Td vaccination reported</span><input id="td" placeholder="Status / date if known"></label>
+        </div>
+        <div class="fields-grid lower-grid"><label class="field wide"><span>Concerns she reported</span><textarea id="concerns" rows="2" placeholder="Use her own words where possible"></textarea></label><label class="field wide"><span>Agreed action / referral</span><textarea id="action" rows="2" placeholder="Facility, contact, or next step"></textarea></label><label class="field"><span>Follow-up needed?</span><select id="followup"><option>No</option><option>Yes</option></select></label><label class="field"><span>Next visit date</span><input id="next-date" type="date"></label></div>
+        <div class="safety-note">This prototype records a visit; it does not diagnose or recommend treatment. A qualified health worker should review concerns.</div>
+        <div class="save-row"><span id="save-status">Draft saves on this device.</span><button class="primary-button" id="save">Save this visit</button></div>
+      </div>
+    </section>
+    <section class="tab-panel hidden" id="patients-panel"><div class="panel-heading"><div><p class="eyebrow">LOCAL REGISTER</p><h2>Patients</h2></div><button class="primary-button" data-goto="visit">＋ New visit</button></div><div class="card table-card"><div class="table-scroll"><table><thead><tr><th>Patient</th><th>Language</th><th>Village</th><th>Last visit</th><th></th></tr></thead><tbody id="patients-table"></tbody></table></div></div></section>
+    <section class="tab-panel hidden" id="history-panel"><div class="panel-heading"><div><p class="eyebrow">VISIT REGISTER</p><h2>Visit history</h2></div><a class="primary-button anchor-button" href="/api/export.xlsx" download="asha-antenatal-register.xlsx">Download Excel</a></div><div class="card table-card"><div class="table-scroll"><table><thead><tr><th>Patient</th><th>Date</th><th>Language</th><th>Summary</th><th>Follow-up</th></tr></thead><tbody id="history-table"></tbody></table></div></div></section>
+    <footer><span>Bolo Asha · Prototype</span><span>Fictional data for demonstration · Records stay in the local SQLite database</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

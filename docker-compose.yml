@@ -1,0 +1,20 @@
+services:
+  bolo-asha:
+    build: .
+    ports:
+      - "4173:4173"
+    environment:
+      PORT: 4173
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-gemini-3.5-flash-lite}
+      AI_API_URL: ${AI_API_URL:-https://generativelanguage.googleapis.com/v1beta/openai/chat/completions}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - bolo_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bolo_data:
